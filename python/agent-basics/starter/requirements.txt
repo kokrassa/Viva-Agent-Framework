@@ -1,0 +1,9 @@
+# Microsoft Agent Framework - Python Workshop
+# Required packages
+
+openai>=1.40.0
+azure-identity>=1.17.0
+opentelemetry-sdk>=1.25.0
+opentelemetry-exporter-otlp>=1.25.0
+azure-monitor-opentelemetry-exporter>=1.0.0b26
+python-dotenv>=1.0.0
