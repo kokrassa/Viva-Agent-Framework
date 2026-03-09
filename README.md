@@ -1,92 +1,98 @@
-# Agent Framework Workshop
+# 🤖 Agent Framework Workshop
 
-A hands-on workshop for building AI agents using Azure OpenAI. Participants build **VivaBot** -- a customer support agent for a fictional digital wallet platform called VivaWallet -- progressing through six incremental demos that cover the core concepts of agent development.
+> **Build AI agents from scratch** — a hands-on workshop using Azure OpenAI
 
-The workshop is available in both **C#** and **Python**, with identical functionality and tutorial flow.
+Participants build **VivaBot**, a customer support agent for a fictional digital wallet platform called VivaWallet, progressing through six incremental demos that cover the core concepts of agent development.
+
+Available in both **C#** and **Python**, with identical functionality and tutorial flow.
+
+[![C#](https://img.shields.io/badge/C%23-.NET_9.0-512BD4?logo=dotnet)](#-c) [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](#-python) [![Azure OpenAI](https://img.shields.io/badge/Azure_OpenAI-GPT--4o-0078D4?logo=microsoftazure&logoColor=white)](#prerequisites)
 
 ---
 
-## What You'll Build
+## 🎯 What You'll Build
 
 VivaBot is a menu-driven CLI application that demonstrates:
 
-| Demo | Concept | Description |
-|------|---------|-------------|
-| 1 | Simple Agent | Single-turn interaction with Azure OpenAI (no memory) |
-| 2 | Multi-turn Conversation | Persistent conversation context across messages |
-| 3 | Function Tools + Approval | AI-callable wallet functions with human-in-the-loop for payments |
-| 4 | Structured Output | Extracting typed `PaymentRequest` objects from natural language |
-| 5 | Conversation Persistence | Save/load/clear conversations to disk |
-| 6 | Observability | OpenTelemetry tracing with console and Azure Monitor export |
+| # | Concept | Description |
+|:-:|---------|-------------|
+| 1️⃣ | **Simple Agent** | Single-turn interaction with Azure OpenAI (no memory) |
+| 2️⃣ | **Multi-turn Conversation** | Persistent conversation context across messages |
+| 3️⃣ | **Function Tools + Approval** | AI-callable wallet functions with human-in-the-loop for payments |
+| 4️⃣ | **Structured Output** | Extracting typed `PaymentRequest` objects from natural language |
+| 5️⃣ | **Conversation Persistence** | Save/load/clear conversations to disk |
+| 6️⃣ | **Observability** | OpenTelemetry tracing with console and Azure Monitor export |
 
 ---
 
-## Prerequisites
+## ✅ Prerequisites
 
-- **Azure CLI** installed and logged in (`az login`)
-- **Azure OpenAI** resource with a deployed model (gpt-4o recommended)
-- **C#**: .NET 9.0 SDK
-- **Python**: Python 3.11+
+| Requirement | Details |
+|-------------|---------|
+| ☁️ **Azure CLI** | Installed and logged in (`az login`) |
+| 🧠 **Azure OpenAI** | Resource with a deployed model (gpt-4o recommended) |
+| 🟣 **C# track** | .NET 9.0 SDK |
+| 🐍 **Python track** | Python 3.11+ |
 
 ---
 
-## Repository Structure
+## 📂 Repository Structure
 
 ```
 agent-framework-workshop/
-├── README.md                        # This file
-├── .gitignore
+├── 📄 README.md                        ← You are here
+├── 📄 .gitignore
 │
-├── c#/                              # C# implementation
-│   ├── README.md                    # C# tutorial (step-by-step guide)
+├── 🟣 c#/                              # C# implementation
+│   ├── 📖 README.md                    # C# tutorial (step-by-step guide)
 │   └── agent-basics/
-│       ├── solution/                # Complete reference implementation
+│       ├── ✅ solution/                 # Complete reference implementation
 │       │   ├── 01-agent-basics.csproj
-│       │   ├── Program.cs           # All 6 demos fully implemented
-│       │   ├── VivaWalletTools.cs   # Wallet tools with mock data
+│       │   ├── Program.cs              # All 6 demos fully implemented
+│       │   ├── VivaWalletTools.cs      # Wallet tools with mock data
 │       │   ├── Models/
 │       │   │   └── PaymentRequest.cs
 │       │   └── Properties/
 │       │       └── launchSettings.json
-│       └── starter/                 # Skeleton for workshop participants
+│       └── 🏗️ starter/                  # Skeleton for workshop participants
 │           ├── 01-agent-basics.csproj
-│           ├── Program.cs           # Menu + helpers, demos are stubs
-│           ├── VivaWalletTools.cs   # Tool signatures, not implemented
+│           ├── Program.cs              # Menu + helpers, demos are stubs
+│           ├── VivaWalletTools.cs
 │           ├── Models/
 │           │   └── PaymentRequest.cs
 │           └── Properties/
 │               └── launchSettings.json
 │
-└── python/                          # Python implementation
-    ├── README.md                    # Python tutorial (step-by-step guide)
+└── 🐍 python/                          # Python implementation
+    ├── 📖 README.md                    # Python tutorial (step-by-step guide)
     └── agent-basics/
-        ├── solution/                # Complete reference implementation
-        │   ├── main.py              # All 6 demos fully implemented
-        │   ├── viva_wallet_tools.py # Wallet tools with mock data
+        ├── ✅ solution/                 # Complete reference implementation
+        │   ├── main.py                 # All 6 demos fully implemented
+        │   ├── viva_wallet_tools.py    # Wallet tools with mock data
         │   ├── requirements.txt
         │   ├── .env.example
         │   └── models/
         │       └── payment_request.py
-        └── starter/                 # Skeleton for workshop participants
-            ├── main.py              # Menu + helpers, demos are stubs
-            ├── viva_wallet_tools.py # Tool signatures, not implemented
+        └── 🏗️ starter/                  # Skeleton for workshop participants
+            ├── main.py                 # Menu + helpers, demos are stubs
+            ├── viva_wallet_tools.py
             ├── requirements.txt
             ├── .env.example
             └── models/
                 └── payment_request.py
 ```
 
-### Key Directories
+### 📁 Key Directories
 
 | Path | Purpose |
 |------|---------|
 | `c#/` | C# implementation using Microsoft.Agents.AI and Azure.AI.OpenAI NuGet packages |
 | `python/` | Python implementation using the OpenAI Python SDK and azure-identity |
-| `*/agent-basics/solution/` | Fully working reference code -- run this to see the final result |
-| `*/agent-basics/starter/` | Workshop starting point -- all demos are stubs for participants to implement |
+| `*/agent-basics/solution/` | Fully working reference code — run this to see the final result |
+| `*/agent-basics/starter/` | Workshop starting point — all demos are stubs for participants to implement |
 | `*/README.md` | Language-specific step-by-step tutorial guide |
 
-### Key Files
+### 📄 Key Files
 
 | File | Purpose |
 |------|---------|
@@ -98,9 +104,9 @@ agent-framework-workshop/
 
 ---
 
-## Getting Started
+## 🚀 Getting Started
 
-### C#
+### 🟣 C#
 
 ```powershell
 cd c#/agent-basics/solution
@@ -108,7 +114,7 @@ cd c#/agent-basics/solution
 dotnet run
 ```
 
-### Python
+### 🐍 Python
 
 ```powershell
 cd python/agent-basics/solution
@@ -118,10 +124,10 @@ pip install -r requirements.txt
 python main.py
 ```
 
-For the full step-by-step workshop, open the `starter/` folder and follow the language-specific `README.md`.
+> 💡 **Workshop mode:** Open the `starter/` folder and follow the language-specific `README.md` for the full step-by-step experience.
 
 ---
 
-## Disclaimer
+## ⚠️ Disclaimer
 
-This workshop is for educational purposes only. All wallet and payment functionality is simulated with mock data. No real financial transactions are performed.
+This workshop is for **educational purposes only**. All wallet and payment functionality is simulated with mock data. No real financial transactions are performed.
